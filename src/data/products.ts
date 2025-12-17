@@ -1,4 +1,4 @@
-
+git push -u origin main
 export type Product = { id: number, sku: string, name: string, description: string, price: number, image: string }
 export const products: Product[] = [
   { id: 100, sku: 'SKU-100', name: 'Aurora Headphones', description: 'Wireless over-ear headphones with spatial audio.', price: 29.99, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop' },

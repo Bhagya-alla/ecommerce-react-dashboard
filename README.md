@@ -8,6 +8,10 @@ A stunning, feature-rich, and **fully accessible** e-commerce platform built wit
 ![Zustand](https://img.shields.io/badge/Zustand-000000?style=for-the-badge&logo=react&logoColor=white)
 ![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.1%20AA-green?style=for-the-badge)
 
+## 🌐 Live Demo
+
+Want to deploy your own? Check out the **[Deployment Guide](./DEPLOYMENT.md)** for step-by-step instructions!
+
 ## ✨ Features
 
 ### ♿ Accessibility First

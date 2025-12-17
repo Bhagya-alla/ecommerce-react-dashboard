@@ -20,20 +20,30 @@ export default function App() {
     <div>
       <SkipToContent />
       <header className="header" role="banner">
-        <nav className="nav">
-          <NavLink to="/" className="logo">Acme Commerce</NavLink>
+        <nav className="nav" aria-label="Main navigation">
+          <NavLink to="/" className="logo" aria-label="Acme Commerce - Home">
+            Acme Commerce
+          </NavLink>
           <div className="navLinks">
-            <NavLink to="/" end>Shop</NavLink>
-            <NavLink to="/admin">Admin</NavLink>
+            <NavLink to="/" end aria-current="page">
+              Shop
+            </NavLink>
+            <NavLink to="/admin" aria-current="page">
+              Admin
+            </NavLink>
             <button 
               aria-haspopup="dialog" 
               aria-expanded={open} 
               className="cartBtn" 
               onClick={toggle}
+              aria-label={`Shopping cart with ${itemCount} item${itemCount !== 1 ? 's' : ''}`}
             >
-              🛒 Cart
+              <span aria-hidden="true">🛒</span>
+              <span>Cart</span>
               {itemCount > 0 && (
-                <span className="cartBadge" key={itemCount}>{itemCount}</span>
+                <span className="cartBadge" key={itemCount} aria-label={`${itemCount} items`}>
+                  {itemCount}
+                </span>
               )}
             </button>
           </div>
@@ -48,16 +58,27 @@ export default function App() {
         </Routes>
       </main>
       <footer role="contentinfo" className="footer">
-        © {new Date().getFullYear()} Acme Commerce
+        <p>© {new Date().getFullYear()} Acme Commerce. All rights reserved.</p>
       </footer>
       <CartDrawer open={open} onClose={toggle} />
       
-      {/* Toast Notifications */}
-      <div className="toastContainer">
+      {/* Toast Notifications with accessibility */}
+      <div 
+        className="toastContainer" 
+        role="region" 
+        aria-label="Notifications"
+        aria-live="polite"
+      >
         {toasts.map(toast => (
-          <div key={toast.id} className="toast">
+          <div key={toast.id} className="toast" role="status">
             <span>✓ {toast.message}</span>
-            <button onClick={() => removeToast(toast.id)} className="toastClose">✕</button>
+            <button 
+              onClick={() => removeToast(toast.id)} 
+              className="toastClose"
+              aria-label="Close notification"
+            >
+              ✕
+            </button>
           </div>
         ))}
       </div>

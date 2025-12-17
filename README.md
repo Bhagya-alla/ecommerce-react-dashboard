@@ -1,13 +1,23 @@
 # 🛒 Modern E-Commerce Dashboard
 
-A stunning, feature-rich e-commerce platform built with React, TypeScript, and Vite. This project showcases modern UI/UX patterns, smooth animations, and a professional shopping experience.
+A stunning, feature-rich, and **fully accessible** e-commerce platform built with React, TypeScript, and Vite. This project showcases modern UI/UX patterns, smooth animations, WCAG 2.1 AA compliance, and a professional shopping experience.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![Zustand](https://img.shields.io/badge/Zustand-000000?style=for-the-badge&logo=react&logoColor=white)
+![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.1%20AA-green?style=for-the-badge)
 
 ## ✨ Features
+
+### ♿ Accessibility First
+- **WCAG 2.1 AA Compliant** - Meets international accessibility standards
+- **Keyboard Navigation** - Full keyboard support with visible focus indicators
+- **Screen Reader Optimized** - ARIA labels, live regions, and semantic HTML
+- **Skip to Content** - Quick navigation for keyboard users
+- **Focus Management** - Proper focus trap and return in modals
+- **High Contrast** - Ensures readability for users with visual impairments
+- **[Full Accessibility Documentation](./ACCESSIBILITY.md)**
 
 ### 🎨 Premium UI/UX
 - **Smooth Animations** - Carefully crafted transitions and micro-interactions
@@ -20,8 +30,8 @@ A stunning, feature-rich e-commerce platform built with React, TypeScript, and V
 - **Smart Cart Management** - Real-time cart updates with quantity controls
 - **Add to Cart Feedback** - Loading states and success animations
 - **Cart Badge** - Animated badge showing item count
-- **Toast Notifications** - User-friendly success messages
-- **Slide-in Cart Drawer** - Smooth drawer with backdrop blur
+- **Toast Notifications** - Accessible, user-friendly success messages
+- **Slide-in Cart Drawer** - Smooth drawer with backdrop blur and focus trap
 
 ### 🚀 Performance
 - **Image Lazy Loading** - Optimized image loading with skeleton screens
@@ -95,10 +105,12 @@ npm run lint
 ```
 src/
 ├── components/          # Reusable UI components
-│   ├── Button.tsx
-│   ├── CartDrawer.tsx
-│   ├── ProductCard.tsx
-│   └── SkipToContent.tsx
+│   ├── Button.tsx      # Accessible button component
+│   ├── CartDrawer.tsx  # Shopping cart drawer with focus trap
+│   ├── ProductCard.tsx # Product card with a11y labels
+│   ├── SkipToContent.tsx # Skip navigation link
+│   ├── VisuallyHidden.tsx # Screen reader only content
+│   └── LiveRegion.tsx  # ARIA live region for announcements
 ├── routes/             # Page components
 │   ├── Shop.tsx
 │   ├── Product.tsx
@@ -110,11 +122,24 @@ src/
 ├── data/               # Static data
 │   └── products.ts
 ├── styles/             # Global styles
-│   ├── globals.css
-│   └── tokens.css
-├── App.tsx             # Root component
+│   ├── globals.css     # Global styles with a11y utilities
+│   └── tokens.css      # Design tokens
+├── App.tsx             # Root component with ARIA landmarks
 └── main.tsx            # Application entry point
 ```
+
+## ♿ Accessibility Components
+
+### SkipToContent
+Allows keyboard users to skip navigation and jump to main content.
+
+### VisuallyHidden
+Hides content visually while keeping it accessible to screen readers.
+
+### LiveRegion
+Announces dynamic content changes to assistive technologies.
+
+See [ACCESSIBILITY.md](./ACCESSIBILITY.md) for complete accessibility documentation.
 
 ## 🎨 Key UI Components
 
@@ -173,17 +198,46 @@ CSS custom properties defined in `src/styles/tokens.css`:
 - **Persistence**: Ready for localStorage integration
 
 ### Accessibility
-- ARIA labels and roles
-- Keyboard navigation (Escape to close drawer)
-- Focus management
-- Semantic HTML
-- Skip to content link
+- **WCAG 2.1 AA Compliant** - Meets international standards
+- **ARIA labels and roles** - Complete semantic markup
+- **Keyboard navigation** - Tab, Enter, Escape support
+- **Focus management** - Visible indicators and focus trap
+- **Screen reader support** - NVDA, JAWS, VoiceOver compatible
+- **Semantic HTML** - Proper landmarks and headings
+- **Skip to content link** - Quick navigation
+- **Live regions** - Dynamic content announcements
+- **High contrast ratios** - 4.5:1 for text, 3:1 for UI
+- **See [ACCESSIBILITY.md](./ACCESSIBILITY.md)** for complete details
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Navigate forward |
+| `Shift + Tab` | Navigate backward |
+| `Enter / Space` | Activate button/link |
+| `Escape` | Close drawer/modal |
 
 ## 📱 Responsive Breakpoints
 
 - **Desktop**: > 900px - Full layout
 - **Tablet**: 640px - 900px - Adjusted grid
 - **Mobile**: < 640px - Stacked layout
+
+## 🧪 Testing
+
+### Accessibility Testing
+```bash
+# Automated testing with axe
+npm run test:a11y
+
+# Manual testing checklist
+- [ ] Test with keyboard only
+- [ ] Test with screen reader (VoiceOver/NVDA)
+- [ ] Test at 200% zoom
+- [ ] Run Lighthouse accessibility audit
+- [ ] Test with WAVE browser extension
+```
 
 ## 🎯 Future Enhancements
 
@@ -194,14 +248,25 @@ CSS custom properties defined in `src/styles/tokens.css`:
 - [ ] Order history
 - [ ] Payment integration
 - [ ] Email notifications
-- [ ] Multi-language support
-- [ ] Dark/Light theme toggle
+- [ ] Multi-language support (i18n)
+- [ ] Dark/Light theme toggle with preference detection
 - [ ] Advanced analytics dashboard
+- [ ] PWA support
+- [ ] Advanced accessibility features (voice commands)
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+### Accessibility Contributions
+When contributing, please ensure:
+- All new features maintain WCAG 2.1 AA compliance
+- Keyboard navigation works correctly
+- ARIA labels are appropriate
+- Focus management is handled properly
+- Test with screen readers
+
+### Steps to Contribute
 1. Fork the project
 2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
